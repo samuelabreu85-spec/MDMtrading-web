@@ -410,16 +410,16 @@
     const s = x.shield || {};
     const cfg = s.rules || (st.live && st.live.shieldCfg) || {};   // Core 1.5+: ventana de escudo por cuenta
     const winOpen = !!cfg.shieldWindowOpen || !!cfg.shieldWindowAvailable;
-    const canOff = s.protected && !s.locked && winOpen;
+    const canOff = s.protected && winOpen;   // sin escudo = cuenta libre, aunque esté bloqueada
     const hasPos = x.positions.length > 0;
     sheet('<h3>' + esc(name) + '</h3><p>' + esc(x.connection || '') + ' · Hoy <b class="' + cls(x.day) + '">' + money(x.day, true) + '</b></p>' +
       '<div class="set" style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;background:var(--card)"><div><b>Escudo</b><small>' +
-      (s.locked ? 'Cuenta bloqueada: no se puede quitar.' : s.protected ? (canOff ? 'Protegida. Puedes quitarlo mientras la ventana de escudos esté abierta.' : 'Protegida. La ventana para quitarlo ya se ha cerrado hoy.') : 'Sin protección. Actívalo para aplicar tus reglas.') +
+      (s.locked && !s.dayLock && s.protected ? (canOff ? 'Bloqueada. Si quitas el escudo se desbloquea y queda libre.' : 'Bloqueada. La ventana para quitar el escudo ya se ha cerrado hoy.') : s.protected ? (canOff ? 'Protegida. Puedes quitarlo mientras la ventana de escudos esté abierta.' : 'Protegida. La ventana para quitarlo ya se ha cerrado hoy.') : 'Sin protección. Actívalo para aplicar tus reglas.') +
       '</small></div><label class="sw"><input type="checkbox" id="swShield"' + (s.protected ? ' checked' : '') + ((s.protected && !canOff) ? ' disabled' : '') + '><span></span></label></div>' +
       (!s.locked
         ? '<button class="opt gold" data-a="daylock">' + ICON.lock + '<div><b>Bloquear por hoy</b><small>No abrirá más operaciones hasta las 00:00 (hora de Madrid), ni el bot ni a mano.</small></div></button>'
         : '<button class="opt gold" data-a="unlock"' + (s.dayLock ? '' : ' disabled') + '>' + ICON.lock + '<div><b>Desbloquear</b><small>' +
-          (s.dayLock ? 'Bloqueada por hoy desde el móvil. Vuelve a dejarla operar.' : 'La han bloqueado los escudos: no se puede quitar desde el móvil.') + '</small></div></button>') +
+          (s.dayLock ? 'Bloqueada por hoy desde el móvil. Vuelve a dejarla operar.' : 'La han bloqueado los escudos. Para dejarla libre, quita el escudo.') + '</small></div></button>') +
       '<button class="opt" data-a="cancel"' + (!x.orders ? ' disabled' : '') + '>' + ICON.x + '<div><b>Cancelar órdenes</b><small>' + (x.orders ? x.orders + ' órdenes vivas (SL y TP incluidos).' : 'No hay órdenes vivas.') + '</small></div></button>' +
       '<button class="opt danger" data-a="flatten"' + (!(hasPos || x.orders) ? ' disabled' : '') + '>' + ICON.stop + '<div><b>Aplanar cuenta</b><small>' + (hasPos ? 'Cierra a mercado todas las posiciones.' : 'No hay posiciones abiertas.') + '</small></div></button>' +
       '<h2 style="margin:18px 0 8px">Operaciones de hoy</h2><div id="accTrades"><div class="mut" style="padding:10px 0;font-size:13px">Cargando…</div></div>',
