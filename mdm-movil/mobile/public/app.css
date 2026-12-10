@@ -192,3 +192,12 @@ h2{font:900 15px/1.2 'Cinzel',serif;letter-spacing:1.6px;color:var(--gold2);text
 .pn-kpis b>span.pos{color:var(--pos)} .pn-kpis b>span.neg{color:var(--neg)}
 .fl small.tk{font-weight:700;margin-top:2px} .fl small.tk.pos{color:#4ade80} .fl small.tk.neg{color:#f87171}
 .fl .hr{font-variant-numeric:tabular-nums;color:var(--t2)}
+
+.stl{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.st{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.st i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:#4a4232}
+.st.on{border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.06)} .st.on i{background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.7)}
+.st b{display:block;font-size:13.5px;color:var(--t1)} .st .v{font-weight:600;color:var(--gold);font-size:12px}
+.st small{display:block;font-size:12px;color:var(--t2);margin-top:2px;line-height:1.35} .st small em{font-style:normal;color:var(--t1);font-weight:600}
+.st.off b,.st.off small,.st.off small em{color:var(--t3)} .st.off b .v{color:var(--t3)}
+.st .mod{color:#fbbf24;font-weight:600}

@@ -376,6 +376,22 @@
     return Math.floor(sec / 3600) + ':' + pad(Math.floor(sec % 3600 / 60));
   }
 
+  // Estrategias de la cuenta (Core 1.6+): una línea por estrategia, activa o desactivada
+  const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+  function contractName(inst) {   // "GC 02-27" -> "GC FEB27"
+    const m = String(inst || '').match(/^(\S+)\s+(\d{2})-(\d{2})$/);
+    return m ? m[1] + ' ' + (MES[+m[2] - 1] || m[2]) + m[3] : String(inst || '');
+  }
+  function stratsHtml(list) {
+    if (!Array.isArray(list) || !list.length) return '';
+    return '<div class="stl">' + list.map(g => {
+      const on = !!g.enabled;
+      return '<div class="st ' + (on ? 'on' : 'off') + '"><i></i><div><b>' + esc(g.name || '') + (g.version ? ' <span class="v">v' + esc(g.version) + '</span>' : '') + '</b>' +
+        '<small>' + (on ? '' : 'Desactivada · ') + esc(g.contract || contractName(g.instrument)) + (g.chart ? ' · ' + esc(g.chart) : '') +
+        ' · ' + (g.template ? 'plantilla <em>' + esc(g.template) + '</em>' + (g.modified ? ' <span class="mod">(modificada)</span>' : '') : '<span class="mut">plantilla personalizada</span>') + '</small></div></div>';
+    }).join('') + '</div>';
+  }
+
   function accountsView() {
     const r = rows();
     if (!r.length) return '<div class="card empty"><b>Sin cuentas activas</b>NinjaTrader está conectado, pero no hay ninguna cuenta conectada a su bróker.</div>';
@@ -399,6 +415,7 @@
         '<div class="acc-p mono ' + cls(x.day) + '"><small>Hoy</small>' + money(x.day, true) + '</div></div>' +
         '<div class="acc-row"><span>Realizado <b class="mono ' + cls(x.realized) + '">' + money(x.realized, true) + '</b></span><span>Flotante <b class="mono ' + cls(x.unrealized) + '">' + money(x.unrealized, true) + '</b></span></div>' +
         (pos ? '<div>' + pos + '</div>' : '') +
+        stratsHtml(x.strategies) +
         (s && s.locked && s.reason ? '<div class="acc-c" style="margin-top:8px;color:#fca5a5">' + esc(s.reason) + '</div>' : '') +
         '<div class="acc-f">' + shd + '<button class="btn" data-acts="' + esc(x.name) + '">Acciones</button></div></div>';
     }).join('');
