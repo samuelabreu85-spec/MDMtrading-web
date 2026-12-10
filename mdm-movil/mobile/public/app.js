@@ -386,7 +386,8 @@
     if (!Array.isArray(list) || !list.length) return '';
     return '<div class="stl">' + list.map(g => {
       const on = !!g.enabled;
-      return '<div class="st ' + (on ? 'on' : 'off') + '"><i></i><div><b>' + esc(g.name || '') + (g.version ? ' <span class="v">v' + esc(g.version) + '</span>' : '') + '</b>' +
+      const nm = /^\s*\(/.test(g.name || '') ? 'Estrategia' : (g.name || '');   // nunca la lista de parámetros
+      return '<div class="st ' + (on ? 'on' : 'off') + '"><i></i><div><b>' + esc(nm) + (g.version ? ' <span class="v">v' + esc(g.version) + '</span>' : '') + '</b>' +
         '<small>' + (on ? '' : 'Desactivada · ') + esc(g.contract || contractName(g.instrument)) + (g.chart ? ' · ' + esc(g.chart) : '') +
         ' · ' + (g.template ? 'plantilla <em>' + esc(g.template) + '</em>' + (g.modified ? ' <span class="mod">(modificada)</span>' : '') : '<span class="mut">plantilla personalizada</span>') + '</small></div></div>';
     }).join('') + '</div>';

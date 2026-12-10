@@ -201,3 +201,4 @@ h2{font:900 15px/1.2 'Cinzel',serif;letter-spacing:1.6px;color:var(--gold2);text
 .st small{display:block;font-size:12px;color:var(--t2);margin-top:2px;line-height:1.35} .st small em{font-style:normal;color:var(--t1);font-weight:600}
 .st.off b,.st.off small,.st.off small em{color:var(--t3)} .st.off b .v{color:var(--t3)}
 .st .mod{color:#fbbf24;font-weight:600}
+.st>div{min-width:0;flex:1} .st b,.st small{overflow-wrap:anywhere}
