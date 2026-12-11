@@ -393,6 +393,14 @@
     }).join('') + '</div>';
   }
 
+  // Saldo de la cuenta en vivo: liquidación neta (efectivo + flotante); si el bróker no la da, efectivo + flotante
+  function saldo(x) {
+    const nl = Number(x.netLiq), c = Number(x.cash);
+    if (nl > 0) return nl;
+    if (c > 0) return c + (Number(x.unrealized) || 0);
+    return null;
+  }
+
   function accountsView() {
     const r = rows();
     if (!r.length) return '<div class="card empty"><b>Sin cuentas activas</b>NinjaTrader está conectado, pero no hay ninguna cuenta conectada a su bróker.</div>';
@@ -413,7 +421,10 @@
         ' <span class="mut" style="font-weight:500">@ ' + Number(p.avg).toLocaleString('es-ES', { maximumFractionDigits: 2 }) + '</span></span>').join(' ');
       return '<div class="card acc' + (s && s.locked ? ' locked' : '') + '">' +
         '<div class="acc-h"><div><div class="acc-n">' + esc(x.name) + '</div><div class="acc-c">' + esc(x.connection || '') + (x.orders ? ' · ' + x.orders + ' órdenes' : '') + '</div></div>' +
-        '<div class="acc-p mono ' + cls(x.day) + '"><small>Hoy</small>' + money(x.day, true) + '</div></div>' +
+        (saldo(x) != null
+          ? '<div class="acc-p mono"><small>Saldo</small>' + money(saldo(x), false) +   // saldo en vivo (incluye el flotante)
+            '<span class="acc-d ' + cls(x.day) + '">' + money(x.day, true) + '</span></div></div>'
+          : '<div class="acc-p mono ' + cls(x.day) + '"><small>Hoy</small>' + money(x.day, true) + '</div></div>') +
         '<div class="acc-row"><span>Realizado <b class="mono ' + cls(x.realized) + '">' + money(x.realized, true) + '</b></span><span>Flotante <b class="mono ' + cls(x.unrealized) + '">' + money(x.unrealized, true) + '</b></span></div>' +
         (pos ? '<div>' + pos + '</div>' : '') +
         stratsHtml(x.strategies) +
