@@ -203,3 +203,23 @@ h2{font:900 15px/1.2 'Cinzel',serif;letter-spacing:1.6px;color:var(--gold2);text
 .st .mod{color:#fbbf24;font-weight:600}
 .st>div{min-width:0;flex:1} .st b,.st small{overflow-wrap:anywhere}
 .acc-d{display:block;font-size:19px;font-weight:700;margin-top:4px}
+
+/* ── Animación de entrada ─────────────────────────────────────── */
+.splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#1d1509 0%,#0b0906 62%);perspective:900px;overflow:hidden}
+.sp-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.28),rgba(212,175,55,0) 65%);animation:spGlow 1.45s ease-out both}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sp-logo{width:150px;height:150px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#f3d98b,#b8892a 45%,#f3d98b 70%,#8a6418);box-shadow:0 0 40px rgba(212,175,55,.45);transform-style:preserve-3d;animation:spIn .35s cubic-bezier(.2,.8,.2,1) both,spSpin 1.05s .35s cubic-bezier(.65,0,.35,1) both}
+.sp-logo img{width:100%;height:100%;border-radius:50%;display:block;backface-visibility:visible}
+.sp-in b{font-family:'Cinzel',serif;font-weight:900;font-size:34px;letter-spacing:6px;color:#e8c766;text-shadow:0 0 18px rgba(212,175,55,.45);animation:spTxt .6s .45s ease-out both}
+.sp-in small{font-family:'Cinzel',serif;font-weight:700;font-size:11.5px;letter-spacing:5px;text-transform:uppercase;color:#a9946a;animation:spTxt .6s .6s ease-out both}
+@keyframes spIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes spSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes spTxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spGlow{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+body.sp-out .splash{animation:spFade .7s ease-in both}
+body.sp-out .sp-in{animation:spZoom .7s cubic-bezier(.55,0,.75,.3) both}
+@keyframes spZoom{to{transform:scale(9);opacity:0}}
+@keyframes spFade{0%{opacity:1}55%{opacity:1}100%{opacity:0;visibility:hidden}}
+body.sp-on>header,body.sp-on>#mkt,body.sp-on>#hol,body.sp-on>main,body.sp-on>nav{transform:scale(1.06);opacity:0}
+body.sp-out>header,body.sp-out>#mkt,body.sp-out>#hol,body.sp-out>main,body.sp-out>nav{transform:none;opacity:1;transition:transform .7s cubic-bezier(.2,.8,.2,1) .25s,opacity .5s ease .25s}
+@media (prefers-reduced-motion:reduce){.sp-logo,.sp-in b,.sp-in small,.sp-glow{animation:none}}
