@@ -223,3 +223,21 @@ body.sp-out .sp-in{animation:spZoom .7s cubic-bezier(.55,0,.75,.3) both}
 body.sp-on>header,body.sp-on>#mkt,body.sp-on>#hol,body.sp-on>main,body.sp-on>nav{transform:scale(1.06);opacity:0}
 body.sp-out>header,body.sp-out>#mkt,body.sp-out>#hol,body.sp-out>main,body.sp-out>nav{transform:none;opacity:1;transition:transform .7s cubic-bezier(.2,.8,.2,1) .25s,opacity .5s ease .25s}
 @media (prefers-reduced-motion:reduce){.sp-logo,.sp-in b,.sp-in small,.sp-glow{animation:none}}
+
+.hero .side .closeall{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;font-size:12.5px;font-weight:700;border-radius:11px;white-space:nowrap}
+.hero .side .closeall svg{width:15px;height:15px}
+.hero .side .closeall:disabled{opacity:.35}
+.ca-list{margin:10px 0 12px;display:flex;flex-direction:column;gap:6px}
+.ca-row{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);font-size:13px}
+.ca-row span{color:var(--t2);margin-top:2px}
+.hero{align-items:start}
+.chartbtn{display:flex;align-items:center;justify-content:center;gap:10px}
+.ic-chart{position:relative;display:inline-flex;flex:none;width:64px;height:38px;border-radius:8px;background:#1c1a17;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45);overflow:hidden;align-items:center;justify-content:center}
+.ic-chart svg{width:62px;height:36px;display:block}
+.hero .side .closeall svg{fill:#fff;stroke:none}
+.ic-chart .ic-logo{position:absolute;left:3px;bottom:2px;width:27px;height:auto;opacity:.95}
+/* operación abierta: «Flotante» en dorado con un punto que late */
+.acc-row .flt-on{color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.flt-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(212,175,55,.7);animation:fltPulse 1.6s ease-out infinite}
+@keyframes fltPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.7)}70%{box-shadow:0 0 0 7px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+.acc-row .flt-on b.pos{color:var(--pos)} .acc-row .flt-on b.neg{color:var(--neg)}

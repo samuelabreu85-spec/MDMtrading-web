@@ -401,6 +401,9 @@
     return null;
   }
 
+  // Mini gráfico de velas (estructura: subida, máximo, máximo más bajo y caída), en recuadro oscuro
+  const ICON_CHART = '<span class="ic-chart"><svg viewBox="0 0 60 34" aria-hidden="true"><line x1="13.88" x2="13.88" y1="22.8" y2="27.1" stroke="#22c55e" stroke-width=".55"/><rect x="13.32" y="24" width="1.12" height="2" fill="#22c55e"/><line x1="15.63" x2="15.63" y1="19.4" y2="25.6" stroke="#22c55e" stroke-width=".55"/><rect x="15.07" y="21" width="1.12" height="3" fill="#22c55e"/><line x1="17.38" x2="17.38" y1="16" y2="22.1" stroke="#22c55e" stroke-width=".55"/><rect x="16.82" y="18" width="1.12" height="3" fill="#22c55e"/><line x1="19.13" x2="19.13" y1="12.8" y2="19.6" stroke="#22c55e" stroke-width=".55"/><rect x="18.57" y="14" width="1.12" height="4" fill="#22c55e"/><line x1="20.88" x2="20.88" y1="9.4" y2="15.1" stroke="#22c55e" stroke-width=".55"/><rect x="20.32" y="11" width="1.12" height="3" fill="#22c55e"/><line x1="22.63" x2="22.63" y1="6" y2="12.6" stroke="#22c55e" stroke-width=".55"/><rect x="22.07" y="8" width="1.12" height="3" fill="#22c55e"/><line x1="24.38" x2="24.38" y1="4.8" y2="9.1" stroke="#22c55e" stroke-width=".55"/><rect x="23.82" y="6" width="1.12" height="2" fill="#22c55e"/><line x1="26.13" x2="26.13" y1="4.4" y2="10.6" stroke="#ef4444" stroke-width=".55"/><rect x="25.57" y="6" width="1.12" height="3" fill="#ef4444"/><line x1="27.88" x2="27.88" y1="7" y2="14.1" stroke="#ef4444" stroke-width=".55"/><rect x="27.32" y="9" width="1.12" height="4" fill="#ef4444"/><line x1="29.63" x2="29.63" y1="11.8" y2="16.6" stroke="#ef4444" stroke-width=".55"/><rect x="29.07" y="13" width="1.12" height="2" fill="#ef4444"/><line x1="31.38" x2="31.38" y1="10.4" y2="16.1" stroke="#22c55e" stroke-width=".55"/><rect x="30.82" y="12" width="1.12" height="3" fill="#22c55e"/><line x1="33.13" x2="33.13" y1="8" y2="13.6" stroke="#22c55e" stroke-width=".55"/><rect x="32.57" y="10" width="1.12" height="2" fill="#22c55e"/><line x1="34.88" x2="34.88" y1="7.8" y2="11.1" stroke="#22c55e" stroke-width=".55"/><rect x="34.32" y="9" width="1.12" height="1" fill="#22c55e"/><line x1="36.63" x2="36.63" y1="7.4" y2="13.6" stroke="#ef4444" stroke-width=".55"/><rect x="36.07" y="9" width="1.12" height="3" fill="#ef4444"/><line x1="38.38" x2="38.38" y1="10" y2="17.1" stroke="#ef4444" stroke-width=".55"/><rect x="37.82" y="12" width="1.12" height="4" fill="#ef4444"/><line x1="40.13" x2="40.13" y1="14.8" y2="20.6" stroke="#ef4444" stroke-width=".55"/><rect x="39.57" y="16" width="1.12" height="3" fill="#ef4444"/><line x1="41.88" x2="41.88" y1="17.4" y2="23.1" stroke="#ef4444" stroke-width=".55"/><rect x="41.32" y="19" width="1.12" height="3" fill="#ef4444"/><line x1="43.63" x2="43.63" y1="18" y2="23.6" stroke="#22c55e" stroke-width=".55"/><rect x="43.07" y="20" width="1.12" height="2" fill="#22c55e"/><line x1="45.38" x2="45.38" y1="15.8" y2="21.1" stroke="#22c55e" stroke-width=".55"/><rect x="44.82" y="17" width="1.12" height="3" fill="#22c55e"/><line x1="47.13" x2="47.13" y1="14.4" y2="18.6" stroke="#22c55e" stroke-width=".55"/><rect x="46.57" y="16" width="1.12" height="1" fill="#22c55e"/><line x1="48.88" x2="48.88" y1="14" y2="20.1" stroke="#ef4444" stroke-width=".55"/><rect x="48.32" y="16" width="1.12" height="3" fill="#ef4444"/><line x1="50.63" x2="50.63" y1="17.8" y2="24.6" stroke="#ef4444" stroke-width=".55"/><rect x="50.07" y="19" width="1.12" height="4" fill="#ef4444"/><line x1="52.38" x2="52.38" y1="21.4" y2="27.1" stroke="#ef4444" stroke-width=".55"/><rect x="51.82" y="23" width="1.12" height="3" fill="#ef4444"/><line x1="54.13" x2="54.13" y1="22" y2="27.6" stroke="#22c55e" stroke-width=".55"/><rect x="53.57" y="24" width="1.12" height="2" fill="#22c55e"/><line x1="55.88" x2="55.88" y1="22.8" y2="28.1" stroke="#ef4444" stroke-width=".55"/><rect x="55.32" y="24" width="1.12" height="3" fill="#ef4444"/><line x1="57.63" x2="57.63" y1="25.4" y2="30.6" stroke="#ef4444" stroke-width=".55"/><rect x="57.07" y="27" width="1.12" height="2" fill="#ef4444"/><circle cx="26.13" cy="7.5" r="2.6" fill="#ef4444" fill-opacity=".28" stroke="#ef4444" stroke-width=".7"/><circle cx="26.13" cy="7.5" r="3.1" fill="none" stroke="#e8c766" stroke-width=".3"/><circle cx="31.38" cy="13.5" r="2.1" fill="#22c55e" fill-opacity=".28" stroke="#22c55e" stroke-width=".7"/><circle cx="31.38" cy="13.5" r="2.6" fill="none" stroke="#e8c766" stroke-width=".3"/><circle cx="52.38" cy="24.5" r="2.3" fill="#ef4444" fill-opacity=".28" stroke="#ef4444" stroke-width=".7"/><circle cx="52.38" cy="24.5" r="2.8" fill="none" stroke="#e8c766" stroke-width=".3"/></svg><img class="ic-logo" src="img/mdm-marca.png" alt=""></span>';
+
   function accountsView() {
     const r = rows();
     if (!r.length) return '<div class="card empty"><b>Sin cuentas activas</b>NinjaTrader está conectado, pero no hay ninguna cuenta conectada a su bróker.</div>';
@@ -408,8 +411,9 @@
     const npos = r.reduce((s, x) => s + x.positions.length, 0);
     const nlock = r.filter(x => x.shield && x.shield.locked).length;
     let h = '<div class="card hero"><div><div class="lbl">P&amp;L de hoy</div><div class="big mono ' + cls(day) + '">' + money(day, true) + '</div></div>' +
-      '<div class="side">' + r.length + ' cuentas<b>' + npos + ' pos.</b>' + (nlock ? '<span style="color:#fca5a5">🔒 ' + nlock + '</span>' : '') + '</div></div>' +
-      '<button class="btn gold wide" data-chart style="margin:-2px 0 12px">📈 Abrir gráfico' + (adId() ? '' : ' (configúralo en Ajustes)') + '</button>';
+      '<div class="side">' + r.length + ' cuentas<b>' + npos + ' pos.</b>' + (nlock ? '<span style="color:#fca5a5">🔒 ' + nlock + '</span>' : '') +
+      (npos ? '<button class="btn red closeall" data-closeall>' + ICON.stop + 'Cerrar todas</button>' : '') + '</div></div>' +   // solo con operaciones abiertas
+      '<button class="btn gold wide chartbtn" data-chart style="margin:-2px 0 12px">' + ICON_CHART + 'Abrir gráfico' + (adId() ? '' : ' (configúralo en Ajustes)') + '</button>';
     h += r.map(x => {
       const s = x.shield;
       let shd;
@@ -425,13 +429,30 @@
           ? '<div class="acc-p mono"><small>Saldo</small>' + money(saldo(x), false) +   // saldo en vivo (incluye el flotante)
             '<span class="acc-d ' + cls(x.day) + '">' + money(x.day, true) + '</span></div></div>'
           : '<div class="acc-p mono ' + cls(x.day) + '"><small>Hoy</small>' + money(x.day, true) + '</div></div>') +
-        '<div class="acc-row"><span>Realizado <b class="mono ' + cls(x.realized) + '">' + money(x.realized, true) + '</b></span><span>Flotante <b class="mono ' + cls(x.unrealized) + '">' + money(x.unrealized, true) + '</b></span></div>' +
+        '<div class="acc-row"><span>Realizado <b class="mono ' + cls(x.realized) + '">' + money(x.realized, true) + '</b></span><span' + (x.positions.length ? ' class="flt-on"><i class="flt-dot"></i>Flotante' : '>Flotante') + ' <b class="mono ' + cls(x.unrealized) + '">' + money(x.unrealized, true) + '</b></span></div>' +
         (pos ? '<div>' + pos + '</div>' : '') +
         stratsHtml(x.strategies) +
         (s && s.locked && s.reason ? '<div class="acc-c" style="margin-top:8px;color:#fca5a5">' + esc(s.reason) + '</div>' : '') +
         '<div class="acc-f">' + shd + '<button class="btn" data-acts="' + esc(x.name) + '">Acciones</button></div></div>';
     }).join('');
     return h;
+  }
+
+  // Cerrar TODAS las posiciones de todas las cuentas (aplana cada cuenta con posición: cierra a mercado y cancela sus órdenes)
+  function closeAllSheet() {
+    const acc = rows().filter(x => x.positions.length);
+    if (!acc.length) return toast('No hay posiciones abiertas.', 'ok');
+    const lst = acc.map(x => '<div class="ca-row"><b>' + esc(x.name) + '</b><span>' + x.positions.map(p => (p.side === 'Long' ? 'Compra ' : 'Venta ') + p.qty + ' ' + esc(p.root)).join(', ') +
+      ' · <b class="' + cls(x.unrealized) + '">' + money(x.unrealized, true) + '</b></span></div>').join('');
+    confirmSheet('Cerrar todas las posiciones',
+      'Se cerrarán <b>A MERCADO</b> todas las posiciones abiertas y se cancelarán sus órdenes (SL y TP) en <b>' + acc.length + (acc.length === 1 ? ' cuenta' : ' cuentas') + '</b>:' +
+      '<div class="ca-list">' + lst + '</div>¿Seguro?', 'Sí, cerrar todas', true,
+      async () => {
+        const res = await Promise.all(acc.map(x => cmd('flatten', { account: x.name }).then(r => Object.assign({ name: x.name }, r))));
+        const bad = res.filter(r => !r.ok);
+        return bad.length ? { ok: false, msg: 'No se pudo cerrar: ' + bad.map(r => r.name + ' (' + (r.msg || 'error') + ')').join(', ') }
+                          : { ok: true, okMsg: 'Orden de cierre enviada en ' + acc.length + (acc.length === 1 ? ' cuenta' : ' cuentas') };
+      });
   }
 
   function actionsSheet(name) {
@@ -449,7 +470,6 @@
         ? '<button class="opt gold" data-a="daylock">' + ICON.lock + '<div><b>Bloquear por hoy</b><small>No abrirá más operaciones hasta las 00:00 (hora de Madrid), ni el bot ni a mano.</small></div></button>'
         : '<button class="opt gold" data-a="unlock"' + (s.dayLock ? '' : ' disabled') + '>' + ICON.lock + '<div><b>Desbloquear</b><small>' +
           (s.dayLock ? 'Bloqueada por hoy desde el móvil. Vuelve a dejarla operar.' : 'La han bloqueado los escudos. Para dejarla libre, quita el escudo.') + '</small></div></button>') +
-      '<button class="opt" data-a="cancel"' + (!x.orders ? ' disabled' : '') + '>' + ICON.x + '<div><b>Cancelar órdenes</b><small>' + (x.orders ? x.orders + ' órdenes vivas (SL y TP incluidos).' : 'No hay órdenes vivas.') + '</small></div></button>' +
       '<button class="opt danger" data-a="flatten"' + (!(hasPos || x.orders) ? ' disabled' : '') + '>' + ICON.stop + '<div><b>Aplanar cuenta</b><small>' + (hasPos ? 'Cierra a mercado todas las posiciones.' : 'No hay posiciones abiertas.') + '</small></div></button>' +
       '<h2 style="margin:18px 0 8px">Operaciones de hoy</h2><div id="accTrades"><div class="mut" style="padding:10px 0;font-size:13px">Cargando…</div></div>',
       (b, close) => {
@@ -463,8 +483,6 @@
         b.addEventListener('click', e => {
           const a = e.target.closest('[data-a]'); if (!a || a.disabled) return;
           const k = a.dataset.a;
-          if (k === 'cancel') { close(); confirmSheet('Cancelar órdenes', 'Se cancelarán todas las órdenes vivas de <b>' + esc(name) + '</b>, SL y TP incluidos. Si tiene posición, se quedará sin protección.', 'Sí, cancelar', true,
-            async () => Object.assign(await cmd('cancelOrders', { account: name }), { okMsg: 'Órdenes canceladas: ' + name })); }
           if (k === 'flatten') { close(); confirmSheet('Aplanar cuenta', 'Se cerrarán <b>A MERCADO</b> todas las posiciones de <b>' + esc(name) + '</b> y se cancelarán sus órdenes.' +
             (hasPos ? '<br><br>' + x.positions.map(p => (p.side === 'Long' ? 'Compra ' : 'Venta ') + p.qty + ' ' + esc(p.root)).join(', ') : ''), 'Sí, aplanar', true,
             async () => Object.assign(await cmd('flatten', { account: name }), { okMsg: 'Orden de aplanar enviada: ' + name })); }
@@ -791,6 +809,7 @@
 
   $('#view').addEventListener('click', e => {
     if (e.target.closest('[data-chart]')) return openChart();
+    const ca = e.target.closest('[data-closeall]'); if (ca) { if (!ca.disabled) closeAllSheet(); return; }
     const pm = e.target.closest('[data-pm]');
     if (pm) { const d = new Date(pnl.y, pnl.m + Number(pm.dataset.pm), 1); pnl.y = d.getFullYear(); pnl.m = d.getMonth(); render(); loadPnl(true); return; }
     const ps = e.target.closest('[data-ps]');
